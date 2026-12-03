@@ -4,7 +4,7 @@ from wilson import wilson_lower
 T = 2.0        # порог, мс
 WARMUP = 100   # отбрасываем прогрев
 BLOCKS = 5
-RUNS = ["run1", "run2", "run3"]
+RUNS = ["run1", "run2", "run3", "run4"]
 SCENARIOS = [("register", "регистрация"), ("status", "смена статуса")]
 
 

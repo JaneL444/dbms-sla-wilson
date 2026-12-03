@@ -60,9 +60,22 @@ def change_status(conn, doc_id, old, new):
         cur.close()
 
 
+def clear_tables(conn):
+    cur = conn.cursor()
+    cur.execute("SET FOREIGN_KEY_CHECKS = 0")
+    cur.execute("TRUNCATE status_history")
+    cur.execute("TRUNCATE documents")
+    cur.execute("SET FOREIGN_KEY_CHECKS = 1")
+    conn.commit()
+    cur.execute("SELECT COUNT(*) FROM documents")
+    print("документов в таблице перед тестом:", cur.fetchone()[0])
+    cur.close()
+
+
 def main():
     password = os.environ.get("MYSQL_PWD") or getpass.getpass("Пароль root MySQL: ")
     conn = connect(password)
+    clear_tables(conn)
 
     os.makedirs("data", exist_ok=True)
 
